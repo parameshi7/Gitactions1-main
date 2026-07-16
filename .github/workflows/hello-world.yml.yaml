@@ -1,0 +1,23 @@
+# 1. The name of your workflow
+name: My First Workflow
+
+# 2. What triggers this workflow? (Every time we "push" to the "main" branch)
+on:
+  push:
+    branches: [ "main" ]
+
+# 3. What tasks should it run?
+jobs:
+  say-hello:
+    # Use a clean, virtual Ubuntu server provided by GitHub
+    runs-on: ubuntu-latest
+
+    # The list of steps to run inside our job
+    steps:
+      # Step 1: Print a simple greeting in the logs
+      - name: Say Hello
+        run: echo "Hello, world! My first GitHub Action is running!"
+
+      # Step 2: Show the current server date and time
+      - name: Show Server Time
+        run: date
